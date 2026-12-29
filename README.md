@@ -8,7 +8,7 @@
 
 ## 第一次混音
 
-1. Android 8.0 及以上设备下载 [Releases](https://github.com/chenyuxuan0827/ScratchDeck/releases) 中的 APK。**每次 CI 发版使用新的测试签名**，不能直接覆盖不同签名的旧版。卸载会删除应用数据。
+1. Android 8.0 及以上设备下载 [Releases](https://github.com/chenyuxuan0827/ScratchDeck/releases) 中的 APK。**v1.2 为临时签名，后续正式版改用固定证书**。从 v1.2 切换时无法直接覆盖，先备份再卸载。卸载会删除应用数据。
 2. 先不授权曲库。播放 A 盘的内置演示，按住唱片再向后拉，松手恢复播放。拖动波形可快速定位。
 3. 点「曲库」给 B 盘选一首本地音乐。启动 B 盘，把推子从 A 滑向 B，再点「推子回中」。两根柱子表示增益，并非实时电平。
 4. 点变调数值归零。用「刹车」让唱盘减速停下，或用「倒带」做一次回甩。
@@ -48,6 +48,14 @@ bash tools/build.sh
 
 合并到 `main` 和提交 PR 时运行 [Android 工作流](.github/workflows/android.yml)。更新清单中的 `versionCode` 和 `versionName` 后，推送匹配的 `v版本号` 标签，或在 Actions → Android → Run workflow 选择 main 并勾选发布。发布前更新 `RELEASE.md`。测试与验签通过后，工作流发布 APK 和 SHA-256 校验文件。不要重复发布同一版本。
 
+### 签名校验
+
+正式 APK 以 Releases 附件为准。普通 CI 产物只用测试签名。手动运行 main，取消勾选发布，可单独检查签名且不创建标签。发布任务需要仓库 Secret `SCRATCHDECK_RELEASE_BUNDLE`（Base64 编码的 DER PKCS#8 私钥和 Base64 编码的 PEM 证书，中间用一个英文句点分隔）。复刻项目请生成自己的密钥，并同步修改工作流和此处的证书指纹。不要将私钥提交到仓库。
+
+使用 Android SDK 的 `apksigner verify --print-certs` 核对正式版证书 SHA-256：
+
+`2d707c32163c9506f0ef015d36d57a0f4819d1f53d13a97f51fe129632e3ea41`
+
 ## English
 
-ScratchDeck is an offline dual-deck DJ app for Android 8+. It pairs touch-driven scratching with independent waveform seeking, pitch, loops, brake and backspin. Try the synthesized track without granting music-library access. The Java audio engine and layout tests run on a desktop JVM. See [Releases](https://github.com/chenyuxuan0827/ScratchDeck/releases) for signed preview APKs; each CI build uses a fresh signing key.
+ScratchDeck is an offline dual-deck DJ app for Android 8+. It pairs touch-driven scratching with independent waveform seeking, pitch, loops, brake and backspin. Try the synthesized track without granting music-library access. The Java audio engine and layout tests run on a desktop JVM. See [Releases](https://github.com/chenyuxuan0827/ScratchDeck/releases) for APKs. Releases after v1.2 use a stable signing certificate. Preview builds use unrelated test keys.
