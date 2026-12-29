@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish the manifest version from main
+        description: Publish from main (unchecked = verify signing only)
         type: boolean
         default: false
 permissions:
@@ -38,7 +38,7 @@ jobs:
           retention-days: 7
   release:
     needs: android
-    if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish)
+    if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -50,7 +50,32 @@ jobs:
         with:
           name: scratchdeck
           path: dist
+      - name: Sign release APK and verify pinned certificate
+        env:
+          RELEASE_BUNDLE: ${{ secrets.SCRATCHDECK_RELEASE_BUNDLE }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d "$RUNNER_TEMP/scratchdeck.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          test -n "${RELEASE_BUNDLE:?Missing release signing secret}"
+          printf '%s' "${RELEASE_BUNDLE%%.*}" | base64 -d > "$work/key.pk8"
+          printf '%s' "${RELEASE_BUNDLE#*.}" | base64 -d > "$work/cert.pem"
+          unset RELEASE_BUNDLE
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          if [[ ! -x "$bt/apksigner" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;34.0.0'
+          fi
+          "$bt/apksigner" sign --key "$work/key.pk8" --cert "$work/cert.pem" \
+            --out "$work/signed.apk" dist/ScratchDeck.apk
+          "$bt/zipalign" -c -p 4 "$work/signed.apk"
+          "$bt/apksigner" verify --verbose --print-certs "$work/signed.apk" > "$work/verify.txt"
+          grep -Fx 'Number of signers: 1' "$work/verify.txt"
+          grep -Fx 'Signer #1 certificate SHA-256 digest: 2d707c32163c9506f0ef015d36d57a0f4819d1f53d13a97f51fe129632e3ea41' "$work/verify.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+          mv "$work/signed.apk" dist/ScratchDeck.apk
       - name: Publish verified APK and checksum
+        if: github.event_name == 'push' || inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
