@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">搓碟机 ScratchDeck</string>
+    <string name="brand">SCRATCH DECK</string>
+    <string name="library">曲库</string>
+    <string name="no_track">未选择曲目</string>
+    <string name="no_track_sub">在曲库选一首歌，或直接转动唱盘搓内置演示</string>
+    <string name="pitch">PITCH</string>
+    <string name="brake">刹车 BRAKE</string>
+    <string name="backspin">倒带 BACKSPIN</string>
+    <string name="hint">按住唱盘左右转动即可搓碟 · 松手自动续播</string>
+    <string name="repeat_off">循环 关</string>
+    <string name="repeat_all">循环 全部</string>
+    <string name="repeat_one">单曲 循环</string>
+    <string name="pick_file">导入文件</string>
+    <string name="close">关闭</string>
+    <string name="grant">允许访问本地音乐</string>
+    <string name="play_desc">播放/暂停</string>
+    <string name="prev_desc">上一首</string>
+    <string name="next_desc">下一首</string>
+    <string name="menu_desc">打开曲库</string>
+    <string name="brand_sub">· DUAL</string>
+    <string name="dual_status">双轨就绪 · 两盘各搓各的，推子混音</string>
+    <string name="deck_a_letter">A</string>
+    <string name="deck_b_letter">B</string>
+    <string name="deck_empty">未载入</string>
+    <string name="deck_loading">解码中…</string>
+    <string name="xfade_hint">交叉推子 A/B（长按回到中间）</string>
+    <string name="pick_to_deck">载入到</string>
+    <string name="deck_pick_a">把这首歌载入 A 盘</string>
+    <string name="deck_pick_b">把这首歌载入 B 盘</string>
+</resources>

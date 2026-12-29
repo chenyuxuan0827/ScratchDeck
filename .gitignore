@@ -1,0 +1,16 @@
+/build/
+/dist/
+*.jks
+*.keystore
+*.p12
+*.pass
+*.apk
+*.idsig
+*.wav
+*.pem
+*.key
+local.properties
+.env*
+.idea/
+.DS_Store
+__pycache__/
