@@ -1,6 +1,6 @@
 # ScratchDeck
 
-[![Android CI](https://github.com/chenyuxuan0827/ScratchDeck/actions/workflows/android.yml/badge.svg)](https://github.com/chenyuxuan0827/ScratchDeck/actions/workflows/android.yml) · [下载 APK / Releases](https://github.com/chenyuxuan0827/ScratchDeck/releases/latest) · [MIT](LICENSE)
+[![Android CI](https://github.com/chenyuxuan0827/ScratchDeck/actions/workflows/android.yml/badge.svg)](https://github.com/chenyuxuan0827/ScratchDeck/actions/workflows/android.yml) · [下载 APK / Releases](https://github.com/chenyuxuan0827/ScratchDeck/releases/latest) · [MIT](LICENSE) · [硬件版 ScratchDeck-HW](https://github.com/chenyuxuan0827/ScratchDeck-HW)
 
 一台离线的 Android 双唱盘。拖动黑胶唱片可以正反向搓碟，拖动波形可以跳到下一拍。两盘各有播放、循环、变调、刹车和倒带，混音用等功率交叉推子。界面支持手机和平板横竖屏。
 
@@ -58,4 +58,4 @@ bash tools/build.sh
 
 ## English
 
-ScratchDeck is an offline dual-deck DJ app for Android 8+. It pairs touch-driven scratching with independent waveform seeking, pitch, loops, brake and backspin. Try the synthesized track without granting music-library access. The Java audio engine and layout tests run on a desktop JVM. See [Releases](https://github.com/chenyuxuan0827/ScratchDeck/releases) for APKs. Releases after v1.2 use a stable signing certificate. Preview builds use unrelated test keys.
+ScratchDeck is an offline dual-deck DJ app for Android 8+. It pairs touch-driven scratching with independent waveform seeking, pitch, loops, brake and backspin. Try the synthesized track without granting music-library access. The Java audio engine and layout tests run on a desktop JVM. See [Releases](https://github.com/chenyuxuan0827/ScratchDeck/releases) for APKs. A hardware edition (ESP32-S3 turntable mainboard, enclosure and firmware pin map) lives in [ScratchDeck-HW](https://github.com/chenyuxuan0827/ScratchDeck-HW). Releases after v1.2 use a stable signing certificate. Preview builds use unrelated test keys.
